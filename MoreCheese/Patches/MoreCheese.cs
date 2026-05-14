@@ -8,7 +8,7 @@ using Vintagestory.API.Config;
 
 namespace MoreCheese.Patches
 {
-    [HarmonyPatchCategory("morecheese")]
+    [HarmonyPatchCategory("morecheez")]
     internal static class MoreCheesePatches
     {   
         // Prefix patch runs before the execution of patched method of the class.

@@ -11,7 +11,7 @@ public class MoreCheeseModSystem : ModSystem
 
         public override void Start(ICoreAPI api)
         {
-            new Harmony("morecheese").PatchAll();
+            new Harmony("morecheez").PatchAll();
             
             LoadConfig(api);
         }
@@ -19,12 +19,12 @@ public class MoreCheeseModSystem : ModSystem
         private void LoadConfig(ICoreAPI api) 
         {
             try {
-                config = api.LoadModConfig<ModConfig.MoreCheeseConfig>("MoreCheeseConfig.json");
+                config = api.LoadModConfig<ModConfig.MoreCheeseConfig>("morecheez.json");
                 if (config == null) {
                     config = new ModConfig.MoreCheeseConfig();
                 }
 
-                api.StoreModConfig<ModConfig.MoreCheeseConfig>(config, "MoreCheeseConfig.json");
+                api.StoreModConfig<ModConfig.MoreCheeseConfig>(config, "morecheez.json");
             } catch (System.Exception e) {
                 Mod.Logger.Error("Could not load config! Loading default settings instead.");
                 Mod.Logger.Error(e);
