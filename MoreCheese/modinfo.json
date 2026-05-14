@@ -1,0 +1,11 @@
+{
+    "$schema": "https://moddbcdn.vintagestory.at/schema/modinfo.latest.json",
+    "type": "Code",
+    "modid": "morecheese",
+    "name": "MoreCheese",
+    "authors": [
+        "shlogma"
+    ],
+    "description": "Configurable amount of curd to produce a cheese wheel.",
+    "version": "1.0.0"
+}
