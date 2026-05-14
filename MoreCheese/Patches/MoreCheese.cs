@@ -16,7 +16,7 @@ namespace MoreCheese.Patches
 
         // This patch basically mirrors the original method
         //  - https://github.com/anegostudios/vssurvivalmod/blob/master/Block/BlockLinen.cs#L21-L75
-        // just replacing the curd volume checking logic.
+        // just replacing hardcoded cottage cheese volume check with loaded value from config.
         [HarmonyPrefix()]
         [HarmonyPatch(typeof(BlockLinen), "OnHeldInteractStart")]
         public static bool RunWithDifferentCurdLitreValue(BlockLinen __instance, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, ref EnumHandHandling handHandling)
@@ -75,8 +75,8 @@ namespace MoreCheese.Patches
                 }
             }
 
-            return true; // original method will fail the exect same top level if check 
-                         // that gets us here and call base method on this line
+            return true; // any non-barrel-with-cottage-cheese interactions will call the original method
+                         // which will fail the exact same validation and call base method
         }
     }
 }
