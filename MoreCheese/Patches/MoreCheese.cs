@@ -76,7 +76,61 @@ namespace MoreCheese.Patches
             }
 
             return true; // any non-barrel-with-cottage-cheese interactions will call the original method
-                         // which will fail the exact same validation and call base method
+        }                // which will fail the exact same validation and call base method
+
+        // for correct amount of salt in HUD
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(BlockCheeseCurdsBundle), "GetPlacedBlockInteractionHelp")]
+        public static void PatchGetPlacedBlockInteractionHelpWithDifferentSaltAmount(IWorldAccessor world, ref WorldInteraction[] __result)
+        {
+            int saltAmount = MoreCheeseModSystem.config.SaltPerCheeseWheel;
+            ItemStack[] newSaltStack = new ItemStack[]
+            {
+                new ItemStack(world.GetItem(new AssetLocation("salt")), saltAmount)
+            };
+
+            foreach (var wi in __result) // __result is the array of interactions created by OnLoaded() of bundle block 
+            {
+                if (wi.ActionLangCode == "blockhelp-curdbundle-addsalt")
+                {
+                    wi.GetMatchingStacks = (w, blockSel, entitySel) =>
+                    {
+                        BECheeseCurdsBundle beccb = world.BlockAccessor.GetBlockEntity(blockSel.Position) as BECheeseCurdsBundle;
+                        return beccb?.State == EnumCurdsBundleState.Opened ? newSaltStack : null;
+                    };
+                    break;
+                }
+            }
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(BlockCheeseCurdsBundle), "OnBlockInteractStart")]
+        public static bool PatchOnBlockInteractStartWithDifferentSaltAmount(BlockCheeseCurdsBundle __instance, IPlayer byPlayer, BlockSelection blockSel, ref bool __result)
+        {
+            ICoreAPI api = Traverse.Create(__instance).Field<ICoreAPI>("api").Value;
+            if (api.Side != EnumAppSide.Server) {
+                return true;
+            }
+
+            BECheeseCurdsBundle beccb = api.World.BlockAccessor.GetBlockEntity(blockSel.Position) as BECheeseCurdsBundle;
+            ItemSlot hotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+
+            if (beccb?.State == EnumCurdsBundleState.Opened)
+            {
+                int saltAmount = MoreCheeseModSystem.config.SaltPerCheeseWheel;
+
+                if (hotbarSlot.Itemstack?.Collectible.Code.Path == "salt" && hotbarSlot.StackSize >= saltAmount)
+                {
+                    beccb.State = EnumCurdsBundleState.OpenedSalted;
+                    hotbarSlot.TakeOut(saltAmount);
+                    hotbarSlot.MarkDirty();
+                }
+
+                __result = true; // what caller receives from patched method if original was skipped with false
+                return false;
+            }
+
+            return true;
         }
     }
 }

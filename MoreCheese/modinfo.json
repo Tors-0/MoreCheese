@@ -6,6 +6,6 @@
     "authors": [
         "shlogma"
     ],
-    "description": "Configurable amount of cottage cheese to produce a cheese wheel.",
-    "version": "1.0.0"
+    "description": "Configurable amount of cottage cheese and salt for cheese wheels.",
+    "version": "1.1.0"
 }
