@@ -15,7 +15,7 @@ namespace MoreCheese.Patches
         // Returning true calls the original method after patch execution, returning false - doesn't.
 
         // This patch basically mirrors the original method
-        //  - https://github.com/anegostudios/vssurvivalmod/blob/master/Block/BlockLinen.cs#L21-L75
+        //  - https://github.com/anegostudios/vssurvivalmod/blob/36d9550e19c32197e8f0d8a9780a5d0b1320dc7c/Block/BlockLinen.cs#L21-L75
         // just replacing hardcoded cottage cheese volume check with loaded value from config.
         [HarmonyPrefix()]
         [HarmonyPatch(typeof(BlockLinen), "OnHeldInteractStart")]
