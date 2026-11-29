@@ -2,10 +2,10 @@
     "$schema": "https://moddbcdn.vintagestory.at/schema/modinfo.latest.json",
     "type": "Code",
     "modid": "morecheez",
-    "name": "MoreCheese",
+    "name": "MoreCheese ACA",
     "authors": [
-        "shlogma"
+        "shlogma", "Systematique"
     ],
-    "description": "Configurable amount of cottage cheese and salt for cheese wheels.",
+    "description": "Configurable amount of cottage cheese and salt for cheese wheels. Compatible with ACA. Do not install alongside MoreCheese",
     "version": "1.1.0"
 }
